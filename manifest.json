@@ -1,6 +1,6 @@
 {
  "bse": {
-  "checked_through": "2026-12-01",
+  "checked_through": "2026-12-02",
   "no_file_dates": [
    "2017-01-26",
    "2017-02-24",
@@ -141,12 +141,11 @@
    "2026-10-02",
    "2026-10-20",
    "2026-11-10",
-   "2026-11-24",
-   "2026-12-01"
+   "2026-11-24"
   ]
  },
  "errors": [],
- "generated_at": "2026-12-01T05:58:34Z",
+ "generated_at": "2026-12-02T13:11:31Z",
  "history_start": "2017-01-01",
  "ibbi": {
   "entities": 142,
@@ -160,14 +159,14 @@
    "BSE:540526": {
     "checked_through": "2026-09-23",
     "first": "2017-05-18",
-    "last": "2026-11-30",
-    "rows": 2300
+    "last": "2026-12-02",
+    "rows": 2302
    },
    "BSE:540565": {
     "checked_through": "2026-09-23",
     "first": "2017-06-06",
-    "last": "2026-11-30",
-    "rows": 2278
+    "last": "2026-12-02",
+    "rows": 2280
    },
    "BSE:541300": {
     "checked_through": "2026-09-21",
@@ -178,38 +177,38 @@
    "BSE:542543": {
     "checked_through": "2026-09-23",
     "first": "2020-08-25",
-    "last": "2026-11-30",
-    "rows": 549
+    "last": "2026-12-02",
+    "rows": 551
    },
    "BSE:542602": {
     "checked_through": "2026-09-23",
     "first": "2019-04-01",
-    "last": "2026-11-30",
-    "rows": 1900
+    "last": "2026-12-02",
+    "rows": 1902
    },
    "BSE:543217": {
     "checked_through": "2026-09-23",
     "first": "2020-08-07",
-    "last": "2026-11-30",
-    "rows": 1567
+    "last": "2026-12-02",
+    "rows": 1569
    },
    "BSE:543225": {
     "checked_through": "2026-09-22",
     "first": "2023-08-30",
-    "last": "2026-11-27",
-    "rows": 301
+    "last": "2026-12-02",
+    "rows": 302
    },
    "BSE:543261": {
     "checked_through": "2026-09-23",
     "first": "2021-02-16",
-    "last": "2026-11-30",
-    "rows": 1434
+    "last": "2026-12-02",
+    "rows": 1436
    },
    "BSE:543290": {
     "checked_through": "2026-09-23",
     "first": "2021-05-14",
-    "last": "2026-11-30",
-    "rows": 1377
+    "last": "2026-12-02",
+    "rows": 1379
    },
    "BSE:543385": {
     "checked_through": "2026-07-29",
@@ -226,14 +225,14 @@
    "BSE:543899": {
     "checked_through": "2026-09-23",
     "first": "2024-05-10",
-    "last": "2026-11-30",
-    "rows": 215
+    "last": "2026-12-02",
+    "rows": 217
    },
    "BSE:543913": {
     "checked_through": "2026-09-23",
     "first": "2023-05-19",
-    "last": "2026-11-30",
-    "rows": 877
+    "last": "2026-12-02",
+    "rows": 879
    },
    "BSE:543925": {
     "checked_through": "2026-09-08",
@@ -250,14 +249,14 @@
    "BSE:544137": {
     "checked_through": "2026-09-23",
     "first": "2024-03-12",
-    "last": "2026-11-30",
-    "rows": 673
+    "last": "2026-12-02",
+    "rows": 675
    },
    "BSE:544338": {
     "checked_through": "2026-09-23",
     "first": "2025-01-17",
-    "last": "2026-11-30",
-    "rows": 462
+    "last": "2026-12-02",
+    "rows": 464
    },
    "BSE:544374": {
     "checked_through": "2026-09-22",
@@ -268,197 +267,197 @@
    "BSE:544481": {
     "checked_through": "2026-09-23",
     "first": "2025-08-18",
-    "last": "2026-11-30",
-    "rows": 318
+    "last": "2026-12-02",
+    "rows": 320
    },
    "BSE:544579": {
     "checked_through": "2026-09-23",
     "first": "2025-10-16",
-    "last": "2026-11-30",
-    "rows": 268
+    "last": "2026-12-02",
+    "rows": 270
    },
    "BSE:544734": {
     "checked_through": "2026-09-23",
     "first": "2026-03-24",
-    "last": "2026-11-30",
-    "rows": 169
+    "last": "2026-12-02",
+    "rows": 171
    },
    "BSE:544753": {
     "checked_through": "2026-09-23",
     "first": "2026-04-29",
-    "last": "2026-11-30",
-    "rows": 146
+    "last": "2026-12-02",
+    "rows": 148
    },
    "BSE:544758": {
     "checked_through": "2026-09-23",
     "first": "2026-05-14",
-    "last": "2026-11-30",
-    "rows": 137
+    "last": "2026-12-02",
+    "rows": 139
    },
    "NSE:ANANTAM:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2025-10-16",
-    "last": "2026-11-30",
-    "rows": 277
+    "last": "2026-12-02",
+    "rows": 279
    },
    "NSE:ANZEN:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2022-12-07",
     "last": "2026-11-27",
     "rows": 214
    },
    "NSE:BAGMANE:RR": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2026-05-14",
-    "last": "2026-11-30",
-    "rows": 137
+    "last": "2026-12-02",
+    "rows": 139
    },
    "NSE:BIRET:RR": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2021-02-16",
-    "last": "2026-11-30",
-    "rows": 1434
+    "last": "2026-12-02",
+    "rows": 1436
    },
    "NSE:CAPINVIT:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2025-01-17",
-    "last": "2026-11-30",
-    "rows": 462
+    "last": "2026-12-02",
+    "rows": 464
    },
    "NSE:CITIUSINVT:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2026-04-29",
-    "last": "2026-11-30",
-    "rows": 147
+    "last": "2026-12-02",
+    "rows": 149
    },
    "NSE:CUBEINVIT:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2023-10-10",
-    "last": "2026-11-30",
-    "rows": 272
+    "last": "2026-12-02",
+    "rows": 274
    },
    "NSE:EMBASSY:RR": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2019-04-01",
-    "last": "2026-11-30",
-    "rows": 1900
+    "last": "2026-12-02",
+    "rows": 1902
    },
    "NSE:INDIGRID:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2017-06-06",
-    "last": "2026-11-30",
-    "rows": 2348
+    "last": "2026-12-02",
+    "rows": 2350
    },
    "NSE:INDUSINVIT:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2024-03-12",
-    "last": "2026-11-30",
-    "rows": 673
+    "last": "2026-12-02",
+    "rows": 675
    },
    "NSE:INTERISE:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2018-05-14",
     "last": "2025-09-16",
     "rows": 8
    },
    "NSE:IRBINVIT:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2017-05-18",
-    "last": "2026-11-30",
-    "rows": 2364
+    "last": "2026-12-02",
+    "rows": 2366
    },
    "NSE:IRBIT:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2024-06-13",
-    "last": "2024-06-13",
-    "rows": 1
+    "last": "2026-12-02",
+    "rows": 3
    },
    "NSE:KRT:RR": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2025-08-18",
-    "last": "2026-11-30",
-    "rows": 318
+    "last": "2026-12-02",
+    "rows": 320
    },
    "NSE:MINDSPACE:RR": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2020-08-07",
-    "last": "2026-11-30",
-    "rows": 1567
+    "last": "2026-12-02",
+    "rows": 1569
    },
    "NSE:NDRINVIT:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2024-02-14",
-    "last": "2026-11-27",
-    "rows": 178
+    "last": "2026-12-01",
+    "rows": 179
    },
    "NSE:NHIT:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2021-11-11",
-    "last": "2026-11-30",
-    "rows": 366
+    "last": "2026-12-02",
+    "rows": 368
    },
    "NSE:NXST:RR": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2023-05-19",
-    "last": "2026-11-30",
-    "rows": 877
+    "last": "2026-12-02",
+    "rows": 879
    },
    "NSE:NXT-INFRA:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2024-07-02",
-    "last": "2026-11-30",
-    "rows": 75
+    "last": "2026-12-01",
+    "rows": 76
    },
    "NSE:OSEINTRUST:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": null,
     "last": null,
     "rows": 0
    },
    "NSE:PGINVIT:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2021-05-14",
-    "last": "2026-11-30",
-    "rows": 1377
+    "last": "2026-12-02",
+    "rows": 1379
    },
    "NSE:RIIT:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2026-03-24",
-    "last": "2026-11-30",
-    "rows": 169
+    "last": "2026-12-02",
+    "rows": 171
    },
    "NSE:ROADSTAR:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": null,
     "last": null,
     "rows": 0
    },
    "NSE:SEITINVIT:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2024-02-12",
     "last": "2026-11-27",
     "rows": 66
    },
    "NSE:SHREMINVIT:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2021-09-22",
     "last": "2026-11-23",
     "rows": 271
    },
    "NSE:TVSINVIT:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2025-07-08",
-    "last": "2026-10-23",
-    "rows": 57
+    "last": "2026-12-02",
+    "rows": 58
    },
    "NSE:VERTIS:IV": {
-    "checked_through": "2026-12-01",
+    "checked_through": "2026-12-02",
     "first": "2025-09-01",
-    "last": "2026-11-27",
-    "rows": 237
+    "last": "2026-12-02",
+    "rows": 239
    }
   },
-  "last_date": "2026-11-30",
+  "last_date": "2026-12-02",
   "months": [
    "2017-05",
    "2017-06",
@@ -574,9 +573,10 @@
    "2026-08",
    "2026-09",
    "2026-10",
-   "2026-11"
+   "2026-11",
+   "2026-12"
   ],
-  "rows": 31063
+  "rows": 31135
  },
  "uhp": {
   "bse_filings": 72,
@@ -585,7 +585,7 @@
   "errors": [],
   "excluded_symbols": [],
   "filings": 501,
-  "generated_at": "2026-12-01T05:59:54Z",
+  "generated_at": "2026-12-02T13:12:51Z",
   "latest_as_on": "2026-10-16",
   "nse_filings": 429,
   "warnings": [
