@@ -153,3 +153,33 @@ def build_domestic_foreign_report(parsed: ParsedUHP) -> dict:
         "audit": audit_df,
         "has_unclassified": overall_unclassified > 0.5,
     }
+
+
+# Retail participation: individuals within Public > Non-Institutions (SEBI Table I).
+RESIDENT_INDIVIDUALS_CONTEXT = "IndividualsNonInstitutionsI"
+NRI_CONTEXT = "NonResidentIndiansI"
+
+
+def build_individual_holding(parsed: ParsedUHP) -> dict:
+    """Units held by individual (retail) unitholders in the public category: resident
+    individuals plus NRIs, as a % of total outstanding units and of public holding."""
+    total = _units(parsed, "TotalUnitsOutstandingI")
+    public = _units(parsed, "PublicHoldingI")
+    resident = _units(parsed, RESIDENT_INDIVIDUALS_CONTEXT)
+    nri = _units(parsed, NRI_CONTEXT)
+    individuals = resident + nri
+
+    def pct(x, base):
+        return x / base * 100 if base else float("nan")
+
+    return {
+        "resident_units": resident,
+        "nri_units": nri,
+        "individual_units": individuals,
+        "public_units": public,
+        "total_units": total,
+        "pct_of_total": pct(individuals, total),
+        "pct_of_public": pct(individuals, public),
+        "resident_pct_of_total": pct(resident, total),
+        "nri_pct_of_total": pct(nri, total),
+    }

@@ -66,3 +66,36 @@ class TestCacheDoesNotServeAnOldShape:
         for col in ("xbrlFile", "entityKey", "asOnDateParsed", "publicHoldingPer", "sponsorGroupPer", "source"):
             assert col in df.columns
         unit_holding.get_master_df.clear()
+
+
+class TestIndividualHolding:
+    def _parsed(self):
+        from utils.uhp.xbrl_parser import ParsedUHP
+        return ParsedUHP(facts={
+            "TotalUnitsOutstandingI": {"NumberOfUnitsHeld": "1000"},
+            "PublicHoldingI": {"NumberOfUnitsHeld": "400"},
+            "IndividualsNonInstitutionsI": {"NumberOfUnitsHeld": "90"},
+            "NonResidentIndiansI": {"NumberOfUnitsHeld": "10"},
+            "IndividualsOrHUFI": {"NumberOfUnitsHeld": "500"},  # sponsor-side individuals: must not count
+        })
+
+    def test_resident_plus_nri_in_public(self):
+        from utils.uhp.ownership_reports import build_individual_holding
+        r = build_individual_holding(self._parsed())
+        assert r["individual_units"] == 100
+        assert r["pct_of_total"] == 10
+        assert r["pct_of_public"] == 25
+
+    def test_missing_totals_give_nan_not_crash(self):
+        from utils.uhp.ownership_reports import build_individual_holding
+        from utils.uhp.xbrl_parser import ParsedUHP
+        r = build_individual_holding(ParsedUHP())
+        assert r["individual_units"] == 0 and pd.isna(r["pct_of_total"])
+
+    def test_sector_rollup_is_unit_weighted(self):
+        from utils.uhp.peer_benchmark import summarise_individuals
+        m = pd.DataFrame({"individual_units": [10, 300], "total_units": [100, 1000], "public_units": [50, 500],
+                          "pct_of_total": [10.0, 30.0]})
+        s = summarise_individuals(m, "All")
+        assert round(s["Individuals, % of all units"], 4) == round(310 / 1100 * 100, 4)
+        assert s["Average per trust, % of units"] == 20
