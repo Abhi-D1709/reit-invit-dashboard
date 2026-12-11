@@ -324,6 +324,186 @@ def render_peer_benchmarking(index_label: str, master_df: pd.DataFrame):
     )
 
 
+def render_individual_bar(df: pd.DataFrame, sector_avg: float) -> go.Figure:
+    df = df.sort_values("pct_of_total")
+    fig = go.Figure(
+        go.Bar(
+            x=df["pct_of_total"],
+            y=df["entityKey"],
+            orientation="h",
+            marker=dict(color=theme.accent()),
+            text=df["pct_of_total"].map(lambda v: f"{v:.2f}%"),
+            textposition="outside",
+            textfont=dict(family=CHART_FONT),
+            customdata=df[["pct_of_public", "asOnDate"]],
+            hovertemplate="%{y}<br>%{x:.2f}% of total units<br>%{customdata[0]:.2f}% of public holding"
+                          "<br>As on %{customdata[1]}<extra></extra>",
+        )
+    )
+    fig.add_vline(
+        x=sector_avg,
+        line_dash="dot",
+        line_color=theme.secondary(),
+        annotation_text=f"Peer average: {sector_avg:.2f}%",
+        annotation_position="top",
+    )
+    fig.update_layout(
+        margin=dict(t=10, b=10, l=10, r=60),
+        height=max(320, 30 * len(df)),
+        xaxis_title="Individuals (resident + NRI), % of total outstanding units (latest filing)",
+        yaxis_title=None,
+        font=dict(family=CHART_FONT, color=theme.text_color()),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        xaxis=dict(gridcolor=theme.grid_color(), rangemode="tozero"),
+    )
+    return fig
+
+
+def render_individual_trend(metrics: pd.DataFrame) -> go.Figure:
+    df = metrics.sort_values("asOnDateParsed")
+    fig = go.Figure()
+    for col, name, color in (
+        ("pct_of_total", "Individuals, % of total units", theme.accent()),
+        ("pct_of_public", "Individuals, % of public holding", theme.secondary()),
+    ):
+        fig.add_trace(go.Scatter(x=df["asOnDateParsed"], y=df[col], mode="lines+markers", name=name,
+                                 line=dict(color=color, width=2.5)))
+    fig.update_layout(
+        margin=dict(t=10, b=10, l=10, r=10),
+        height=360,
+        yaxis_title="%",
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, font=dict(family=CHART_FONT)),
+        font=dict(family=CHART_FONT, color=theme.text_color()),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        xaxis=dict(gridcolor=theme.grid_color()),
+        yaxis=dict(gridcolor=theme.grid_color()),
+    )
+    return fig
+
+
+INDIVIDUALS_NOTE = (
+    "Individuals = Public › Non-Institutions › Individuals (resident) plus Non-Resident Indians, as "
+    "reported in SEBI Table I. Individuals inside 'Any Other (specify)' (e.g. HUFs) are not included."
+)
+
+
+def render_individual_benchmarking(index_label: str, master_df: pd.DataFrame) -> None:
+    st.subheader("Retail participation — individuals in public holding", icon=":material/person:")
+    st.caption(INDIVIDUALS_NOTE)
+
+    other = "REITs" if index_label == "InvITs" else "InvITs"
+    try:
+        other_df, _ = get_master_df(other.lower(), filing_source.data_version(), MASTER_SCHEMA)
+        other_df = _ensure_schema(other_df)
+    except filing_source.DataUnavailable:
+        other_df = pd.DataFrame()
+
+    this = peer_benchmark.build_individual_metrics(peer_benchmark.latest_xbrl_filing_per_entity(master_df))
+    if this.empty:
+        st.caption("No filings with an XBRL document are available to read individual holdings from.")
+        return
+    those = (
+        peer_benchmark.build_individual_metrics(peer_benchmark.latest_xbrl_filing_per_entity(other_df))
+        if not other_df.empty else pd.DataFrame()
+    )
+
+    parts = {index_label: this, other: those}
+    summary_rows = [peer_benchmark.summarise_individuals(parts[k], f"All {k}") for k in ("REITs", "InvITs") if not parts[k].empty]
+    if not those.empty:
+        summary_rows.append(peer_benchmark.summarise_individuals(pd.concat([this, those]), "All REITs & InvITs"))
+    summary = pd.DataFrame(summary_rows)
+    overall = summary.iloc[-1]
+
+    with st.container(horizontal=True):
+        st.metric(f"{overall['Segment']}: units held by individuals", f"{overall['Units held by individuals']:,.0f}", border=True)
+        st.metric(f"{overall['Segment']}: individuals, % of all units", f"{overall['Individuals, % of all units']:.2f}%", border=True)
+        st.metric(f"{overall['Segment']}: individuals, % of public units", f"{overall['Individuals, % of all public units']:.2f}%", border=True)
+
+    with st.container(border=True):
+        st.markdown("**Sector totals (latest filing of each trust)**")
+        st.dataframe(
+            summary.style.format({
+                "Units held by individuals": "{:,.0f}",
+                "Total units outstanding": "{:,.0f}",
+                **{c: "{:,.2f}%" for c in summary.columns if "%" in c},
+            }),
+            width="stretch",
+            hide_index=True,
+        )
+        st.caption(
+            "'% of all units' is unit-weighted (sum of individual units ÷ sum of outstanding units), so large "
+            "trusts dominate it; the per-trust average and median treat every trust equally. Units of different "
+            "trusts are not of equal value."
+        )
+
+    with st.container(border=True):
+        st.markdown(f"**Individuals' holding by {index_label[:-1]} (latest filing)**")
+        st.plotly_chart(render_individual_bar(this, this["pct_of_total"].mean()), width="stretch")
+
+    table = this.sort_values("pct_of_total", ascending=False)[
+        ["entityKey", "asOnDate", "resident_units", "nri_units", "individual_units", "pct_of_total", "pct_of_public"]
+    ].rename(columns={
+        "entityKey": "Entity",
+        "asOnDate": "As on date",
+        "resident_units": "Resident individuals (units)",
+        "nri_units": "NRIs (units)",
+        "individual_units": "All individuals (units)",
+        "pct_of_total": "Individuals, % of total units",
+        "pct_of_public": "Individuals, % of public holding",
+    })
+    st.dataframe(
+        table.style.format({
+            **{c: "{:,.0f}" for c in table.columns if c.endswith("(units)")},
+            **{c: "{:,.2f}%" for c in table.columns if "%" in c},
+        }),
+        width="stretch",
+        hide_index=True,
+        height=min(700, 40 + 36 * len(table)),
+    )
+    missing = set(master_df["entityKey"]) - set(this["entityKey"])
+    if missing:
+        st.caption(f"Not shown (no XBRL filing on record): {', '.join(sorted(missing))}.")
+
+
+def _render_individuals_tab(parsed, entity_df: pd.DataFrame, as_on_date) -> None:
+    st.subheader("Retail participation — individuals in public holding", icon=":material/person:")
+    st.caption(f"As on {as_on_date}. {INDIVIDUALS_NOTE}")
+    ind = ownership_reports.build_individual_holding(parsed)
+    with st.container(horizontal=True):
+        st.metric("Units held by individuals", f"{ind['individual_units']:,.0f}", border=True)
+        st.metric("Individuals, % of total units", f"{ind['pct_of_total']:.2f}%", border=True)
+        st.metric("Individuals, % of public holding", f"{ind['pct_of_public']:.2f}%", border=True)
+        st.metric("Resident individuals", f"{ind['resident_pct_of_total']:.2f}%", border=True)
+        st.metric("NRIs", f"{ind['nri_pct_of_total']:.2f}%", border=True)
+
+    history = peer_benchmark.build_individual_metrics(entity_df[entity_df["xbrlFile"].fillna("") != ""])
+    if len(history) < 2:
+        st.caption("Only one filing with an XBRL document — no trend to show.")
+        return
+    with st.container(border=True):
+        st.markdown("**Individuals' holding over time**")
+        st.plotly_chart(render_individual_trend(history), width="stretch")
+    st.dataframe(
+        history.sort_values("asOnDateParsed", ascending=False)[
+            ["asOnDate", "resident_units", "nri_units", "individual_units", "pct_of_total", "pct_of_public"]
+        ].rename(columns={
+            "asOnDate": "As on date",
+            "resident_units": "Resident individuals (units)",
+            "nri_units": "NRIs (units)",
+            "individual_units": "All individuals (units)",
+            "pct_of_total": "% of total units",
+            "pct_of_public": "% of public holding",
+        }).style.format({
+            "Resident individuals (units)": "{:,.0f}", "NRIs (units)": "{:,.0f}", "All individuals (units)": "{:,.0f}",
+            "% of total units": "{:,.2f}%", "% of public holding": "{:,.2f}%",
+        }),
+        width="stretch",
+        hide_index=True,
+    )
+
+
 def render_trend_section(entity_df: pd.DataFrame, name: str) -> None:
     st.subheader(f"Sponsor vs public holding trend — {name}", icon=":material/trending_up:")
 
@@ -642,6 +822,8 @@ def render():
 
     if view_mode == "Peer benchmarking":
         render_peer_benchmarking(index_label, master_df)
+        st.divider()
+        render_individual_benchmarking(index_label, master_df)
         return
 
     record = entity_df[entity_df["asOnDate"] == as_on_date].iloc[0]
@@ -661,10 +843,11 @@ def render():
 
     _render_filing_banner(header_info, record, as_on_date)
 
-    tab_overview, tab_domfor, tab_table1, tab_table2, tab_table3, tab_trend, tab_report = st.tabs(
+    tab_overview, tab_domfor, tab_retail, tab_table1, tab_table2, tab_table3, tab_trend, tab_report = st.tabs(
         [
             ":material/dashboard: Overview",
             ":material/public: Domestic vs foreign",
+            ":material/person: Retail individuals",
             ":material/table_chart: Table I — holding pattern",
             ":material/groups: Table II — holders",
             ":material/badge: Table III — directors/KMP",
@@ -677,6 +860,8 @@ def render():
         _render_overview_tab(parsed, total_units, sponsor_pct, public_pct, locked_in_pct, pledged_pct)
     with tab_domfor:
         _render_domestic_foreign_tab(dom_for_report, as_on_date)
+    with tab_retail:
+        _render_individuals_tab(parsed, entity_df, as_on_date)
     with tab_table1:
         _render_table_i_tab(parsed, as_on_date)
     with tab_table2:

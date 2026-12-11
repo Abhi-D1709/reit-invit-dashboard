@@ -45,3 +45,42 @@ def build_extended_peer_metrics(latest_df: pd.DataFrame) -> pd.DataFrame:
             }
         )
     return pd.DataFrame(rows)
+
+
+def latest_xbrl_filing_per_entity(master_df: pd.DataFrame) -> pd.DataFrame:
+    """Latest filing per entity that has an XBRL document (summary-only filings lack the categories)."""
+    with_xbrl = master_df[master_df["xbrlFile"].fillna("") != ""]
+    if with_xbrl.empty:
+        return with_xbrl
+    return latest_filing_per_entity(with_xbrl)
+
+
+@st.cache_data(ttl=3600, show_spinner="Reading individual (retail) holdings from the filings...")
+def build_individual_metrics(filings: pd.DataFrame) -> pd.DataFrame:
+    """One row per filing (must have an XBRL document) with individual-unitholder metrics."""
+    rows = []
+    for _, rec in filings.iterrows():
+        try:
+            parsed = parse_uhp_xbrl(filing_source.fetch_xbrl(rec["xbrlFile"]))
+        except Exception:
+            continue
+        rows.append({"entityKey": rec["entityKey"], "asOnDate": rec["asOnDate"], "asOnDateParsed": rec["asOnDateParsed"],
+                     **ownership_reports.build_individual_holding(parsed)})
+    return pd.DataFrame(rows)
+
+
+def summarise_individuals(metrics: pd.DataFrame, label: str) -> dict:
+    """Sector roll-up: total individual units, unit-weighted share, and the per-trust average/median."""
+    units = metrics["individual_units"].sum()
+    total = metrics["total_units"].sum()
+    public = metrics["public_units"].sum()
+    return {
+        "Segment": label,
+        "Trusts": len(metrics),
+        "Units held by individuals": units,
+        "Total units outstanding": total,
+        "Individuals, % of all units": units / total * 100 if total else float("nan"),
+        "Individuals, % of all public units": units / public * 100 if public else float("nan"),
+        "Average per trust, % of units": metrics["pct_of_total"].mean(),
+        "Median per trust, % of units": metrics["pct_of_total"].median(),
+    }
